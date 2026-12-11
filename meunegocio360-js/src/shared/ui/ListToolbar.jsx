@@ -5,10 +5,11 @@ export function ListToolbar({
   onQueryChange,
   situation,
   onSituationChange,
+  idPrefix = 'clientes',
 }) {
   return (
     <div className="row g-3 mb-3">
-      <Form.Group className="col-12 col-md-8" controlId="clientes-busca">
+      <Form.Group className="col-12 col-md-8" controlId={`${idPrefix}-busca`}>
         <Form.Label>Buscar por nome ou documento</Form.Label>
         <Form.Control
           type="search"
@@ -17,7 +18,10 @@ export function ListToolbar({
           autoComplete="off"
         />
       </Form.Group>
-      <Form.Group className="col-12 col-md-4" controlId="clientes-situacao">
+      <Form.Group
+        className="col-12 col-md-4"
+        controlId={`${idPrefix}-situacao`}
+      >
         <Form.Label>Situação</Form.Label>
         <Form.Select
           value={situation}

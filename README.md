@@ -253,6 +253,33 @@ Corpo de exemplo:
 
 Os erros usam `application/problem+json`. Não inclua senhas ou dados pessoais reais em coleções compartilhadas do Postman.
 
+### Cadastro de produtos, serviços e categorias no Postman (RF-BE-005)
+
+Pré-requisitos: migrations V1–V7 aplicadas, empresa ativa e aplicação em `dev`. Autentique-se como `ADMIN` ou `OPERADOR_COMERCIAL`; `OPERADOR_FINANCEIRO` deve receber `403 ACCESS_DENIED`. A empresa é resolvida no servidor. O preço deve ser enviado como *string* decimal com ponto, sem separador de milhar ou símbolo de moeda.
+
+Cadastre uma categoria com `POST {{baseUrl}}/api/v1/categorias` e o corpo `{"nome":"Informática"}`. Guarde o `id` e `versao`. Categorias com nome igual sem distinção de caixa ou acentos respondem `409 CATEGORY_NAME_DUPLICATE`.
+
+Corpo de exemplo para produto:
+
+```json
+{
+  "tipo": "PRODUTO",
+  "codigo": "NOTE-I5-16",
+  "nome": "Notebook 15 polegadas",
+  "descricao": "Notebook para uso profissional",
+  "unidade": "UN",
+  "preco": "3499.90",
+  "categoriaId": "{{categoriaId}}"
+}
+```
+
+1. Envie `POST {{baseUrl}}/api/v1/itens-catalogo`; espere `201`, `Location`, preço como `"3499.90"` e ausência de `estoqueMinimo` na resposta. Sem `unidade`, o padrão é `UN` para produto e `H` para serviço; preço `"0.00"` é válido e preço negativo, vírgula decimal ou mais de duas casas retornam `400 VALIDATION_ERROR`.
+2. Liste com `GET /api/v1/itens-catalogo?tipo=PRODUTO&categoriaId={{categoriaId}}&situacao=ATIVO&page=0&size=20&sort=nome`; confira que todos os itens têm o tipo e categoria filtrados. `q` busca por nome ou código; `situacao` aceita `ATIVO`, `INATIVO` e `TODOS`.
+3. Atualize com `PUT /api/v1/itens-catalogo/{{itemId}}`, incluindo `versao`. Tipo diferente do original retorna `422 ITEM_TYPE_IMMUTABLE`; código repetido na empresa retorna `409 ITEM_CODE_DUPLICATE`; categoria inexistente/inativa retorna `422 CATEGORY_INVALID`. Versão desatualizada retorna `409 VERSION_CONFLICT`.
+4. `PATCH /api/v1/itens-catalogo/{{itemId}}/situacao` inativa ou reativa. `DELETE` responde `204` sem vínculos, ou `422 ITEM_HAS_HISTORY` quando vendas/compras estiverem integradas. Categorias com itens respondem `422 CATEGORY_IN_USE` ao excluir; o campo `detail` informa a quantidade, enquanto a categoria pode ser inativada sem alterar os itens vinculados.
+
+Os endpoints de categoria incluem `GET /categorias`, `POST /categorias`, `PUT /categorias/{{categoriaId}}`, `PATCH /categorias/{{categoriaId}}/situacao` e `DELETE /categorias/{{categoriaId}}`. Os erros usam `application/problem+json`. Nenhuma operação desta fase lê ou grava `estoque_minimo`.
+
 ### Conceitos de DevOps (introdutórios)
 
 O foco do projeto é o desenvolvimento de software. Os conceitos de DevOps usados aqui são apenas introdutórios e já vêm prontos:

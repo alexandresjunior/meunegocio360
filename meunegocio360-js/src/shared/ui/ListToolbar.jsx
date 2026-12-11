@@ -5,12 +5,13 @@ export function ListToolbar({
   onQueryChange,
   situation,
   onSituationChange,
+  queryLabel = 'Buscar por nome ou documento',
   idPrefix = 'clientes',
 }) {
   return (
     <div className="row g-3 mb-3">
       <Form.Group className="col-12 col-md-8" controlId={`${idPrefix}-busca`}>
-        <Form.Label>Buscar por nome ou documento</Form.Label>
+        <Form.Label>{queryLabel}</Form.Label>
         <Form.Control
           type="search"
           value={query}

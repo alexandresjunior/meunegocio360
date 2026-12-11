@@ -230,6 +230,29 @@ Corpo de exemplo para cadastro:
 
 Para validar a exigência de empresa ativa em ambiente de desenvolvimento, inative temporariamente a empresa pelo endpoint de RF-BE-002 e tente cadastrar cliente: a resposta esperada é `422 COMPANY_NOT_ACTIVE`. Reative a empresa antes de continuar os fluxos acima. A exclusão com histórico será exercitada quando existirem vínculos de vendas ou OS; até lá, a interface de verificação de vínculos permite integração sem acoplar features.
 
+### Cadastro de fornecedores no Postman (RF-BE-004)
+
+Pré-requisitos: migrations V1–V6 aplicadas, empresa ativa cadastrada e aplicação em `dev`. Autentique-se como `ADMIN` ou `OPERADOR_FINANCEIRO`; o perfil `OPERADOR_COMERCIAL` deve receber `403 ACCESS_DENIED`. A empresa é resolvida no servidor e não deve ser enviada no corpo.
+
+Corpo de exemplo:
+
+```json
+{
+  "tipoPessoa": "JURIDICA",
+  "nome": "Distribuidora Alfa Ltda",
+  "documento": "11.222.333/0001-81",
+  "email": "contato@distribuidora.exemplo",
+  "telefone": "11987654321"
+}
+```
+
+1. Envie `POST {{baseUrl}}/api/v1/fornecedores`; espere `201`, `Location`, `documento: "11222333000181"`, `ativo: true` e guarde `id`/`versao`. Um `POST` repetido com o mesmo documento, com ou sem máscara, deve retornar `409 SUPPLIER_DOCUMENT_DUPLICATE`; o mesmo documento cadastrado somente como cliente é permitido.
+2. Consulte `GET /api/v1/fornecedores/{{fornecedorId}}`. Atualize os dados com `PUT` e a versão atual; espere `200` e incremento de `versao`. Reenvie a versão antiga para confirmar `409 VERSION_CONFLICT`. Uma versão incorreta do CPF/CNPJ deve retornar `400 VALIDATION_ERROR` com erro no campo `documento`.
+3. Liste com `GET /api/v1/fornecedores?q=distribuidora alfa&situacao=ATIVO&page=0&size=20&sort=nome`; confirme busca sem distinção de acentos/caixa e resposta paginada. Inative com `PATCH /api/v1/fornecedores/{{fornecedorId}}/situacao` e `{"ativo":false,"versao":<versao-atual>}`; confirme que não aparece na listagem padrão e que continua consultável. Use `situacao=TODOS` e reative com `ativo:true`.
+4. Exclua com `DELETE /api/v1/fornecedores/{{fornecedorId}}`; sem vínculos nesta fase, espere `204`. Quando compras ou contas a pagar fornecerem vínculos, a resposta esperada será `422 SUPPLIER_HAS_HISTORY`; até lá esse ponto de extensão ainda não tem implementações.
+
+Os erros usam `application/problem+json`. Não inclua senhas ou dados pessoais reais em coleções compartilhadas do Postman.
+
 ### Conceitos de DevOps (introdutórios)
 
 O foco do projeto é o desenvolvimento de software. Os conceitos de DevOps usados aqui são apenas introdutórios e já vêm prontos:

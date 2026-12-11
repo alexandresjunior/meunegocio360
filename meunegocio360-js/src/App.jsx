@@ -30,6 +30,15 @@ const ClienteFormPage = lazy(
 const ClienteSelectDevPage = lazy(
   () => import('./features/clientes/pages/ClienteSelectDevPage.jsx'),
 )
+const FornecedoresPage = lazy(
+  () => import('./features/fornecedores/pages/FornecedoresPage.jsx'),
+)
+const FornecedorFormPage = lazy(
+  () => import('./features/fornecedores/pages/FornecedorFormPage.jsx'),
+)
+const FornecedorSelectDevPage = lazy(
+  () => import('./features/fornecedores/pages/FornecedorSelectDevPage.jsx'),
+)
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -135,6 +144,30 @@ function AuthenticatedRoutes() {
               <Route
                 path="/dev/cliente-select"
                 element={<ClienteSelectDevPage />}
+              />
+            )}
+          </Route>
+          <Route
+            element={
+              <RequireRole
+                roles={[
+                  ACCESS_PROFILES.ADMIN,
+                  ACCESS_PROFILES.FINANCIAL_OPERATOR,
+                ]}
+              >
+                <RequireEmpresa>
+                  <Outlet />
+                </RequireEmpresa>
+              </RequireRole>
+            }
+          >
+            <Route path="/fornecedores" element={<FornecedoresPage />} />
+            <Route path="/fornecedores/novo" element={<FornecedorFormPage />} />
+            <Route path="/fornecedores/:id" element={<FornecedorFormPage />} />
+            {import.meta.env.DEV && (
+              <Route
+                path="/dev/fornecedor-select"
+                element={<FornecedorSelectDevPage />}
               />
             )}
           </Route>

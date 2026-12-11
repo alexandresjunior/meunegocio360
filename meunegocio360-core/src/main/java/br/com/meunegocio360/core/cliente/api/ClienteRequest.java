@@ -1,13 +1,15 @@
 package br.com.meunegocio360.core.cliente.api;
 
-import br.com.meunegocio360.core.cliente.domain.TipoPessoa;
+import br.com.meunegocio360.core.shared.domain.TipoPessoa;
+import br.com.meunegocio360.core.shared.validation.DadosDocumento;
+import br.com.meunegocio360.core.shared.validation.DocumentoPessoaValido;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-@DocumentoClienteValido
+@DocumentoPessoaValido
 public record ClienteRequest(
     @NotNull(message = "é obrigatório") TipoPessoa tipoPessoa,
     @NotBlank(message = "é obrigatório")
@@ -18,7 +20,7 @@ public record ClienteRequest(
         @Size(max = 160, message = "deve conter no máximo 160 caracteres")
         String email,
     @Pattern(regexp = "\\d{10,11}", message = "deve conter 10 ou 11 dígitos") String telefone)
-    implements DocumentoClienteValidoValidator.DadosDocumento {
+    implements DadosDocumento {
 
   public ClienteRequest {
     nome = trim(nome);

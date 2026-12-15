@@ -156,6 +156,8 @@ npm run dev
 
 A descrição de cada variável está comentada em [`.env.example`](./.env.example) e em [`meunegocio360-js/.env.example`](./meunegocio360-js/.env.example). Com tudo no ar: backend em `http://localhost:8080` (Swagger UI em `/swagger-ui.html`) e frontend em `http://localhost:5173`. Endpoints e telas existem à medida que os requisitos são implementados.
 
+O backend do Núcleo documenta as operações de vendas em `/api/v1/vendas` no Swagger UI. A confirmação expõe o ponto de integração para contas a receber; a geração efetiva depende da implementação de [RF-BE-008](./docs/requisitos/backend/RF-BE-008.md).
+
 ### Comandos úteis
 
 | Onde | Comando | Para quê |

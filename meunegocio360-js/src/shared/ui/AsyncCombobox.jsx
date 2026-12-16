@@ -17,6 +17,8 @@ export function AsyncCombobox({
   label,
   listLabel,
   emptyMessage,
+  errorId,
+  inputRef,
 }) {
   const generatedId = useId()
   const inputId = `${generatedId}-input`
@@ -74,6 +76,7 @@ export function AsyncCombobox({
       <Form.Label htmlFor={inputId}>{label}</Form.Label>
       <Form.Control
         id={inputId}
+        ref={inputRef}
         type="text"
         role="combobox"
         aria-autocomplete="list"
@@ -86,6 +89,7 @@ export function AsyncCombobox({
         }
         aria-haspopup="listbox"
         aria-invalid={invalid}
+        aria-describedby={invalid ? errorId : undefined}
         autoComplete="off"
         value={value}
         disabled={disabled}

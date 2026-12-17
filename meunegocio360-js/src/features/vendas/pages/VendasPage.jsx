@@ -160,7 +160,7 @@ function VendasPage() {
                 </Button>
               )}
             </div>
-            <Form.Group className="col-12 col-md-6" controlId="vendas-de">
+            <Form.Group className="col-12 col-md-3" controlId="vendas-de">
               <Form.Label>De</Form.Label>
               <Form.Control
                 type="date"
@@ -172,7 +172,7 @@ function VendasPage() {
                 }
               />
             </Form.Group>
-            <Form.Group className="col-12 col-md-6" controlId="vendas-ate">
+            <Form.Group className="col-12 col-md-3" controlId="vendas-ate">
               <Form.Label>Até</Form.Label>
               <Form.Control
                 type="date"
@@ -279,6 +279,7 @@ function VendasPage() {
                         to={`/vendas/${venda.id}${location.search}`}
                         size="sm"
                         variant="outline-dark"
+                        className="d-inline-flex align-items-center justify-content-center"
                       >
                         Abrir
                       </Button>

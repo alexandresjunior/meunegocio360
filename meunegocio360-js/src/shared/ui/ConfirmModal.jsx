@@ -5,6 +5,7 @@ export function ConfirmModal({
   title,
   children,
   confirmLabel = 'Confirmar',
+  cancelLabel = 'Cancelar',
   confirming = false,
   onCancel,
   onConfirm,
@@ -27,7 +28,7 @@ export function ConfirmModal({
           onClick={onCancel}
           disabled={confirming}
         >
-          Cancelar
+          {cancelLabel}
         </Button>
         <Button
           type="button"

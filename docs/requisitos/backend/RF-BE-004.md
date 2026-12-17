@@ -70,7 +70,7 @@ Objeto retornado: o mesmo de cliente (`id`, `tipoPessoa`, `nome`, `documento`, `
 
 ## Modelo de dados
 
-Migration `V6__criar_tabela_fornecedor.sql` (nomes ilustrativos): tabela `fornecedor` com as **mesmas colunas** de `cliente` ([RF-BE-003](./RF-BE-003.md#modelo-de-dados)), com `UNIQUE (empresa_id, documento)` (`uk_fornecedor_empresa_documento`), `INDEX (empresa_id, nome)` e `INDEX (empresa_id, ativo)`. Não há chave estrangeira entre `cliente` e `fornecedor`: são cadastros independentes.
+Migration `V6__criar_tabela_fornecedor.sql` (nomes ilustrativos): tabela `fornecedor` com as **mesmas colunas** de `cliente` ([RF-BE-003](./RF-BE-003.md#modelo-de-dados)), com `UNIQUE (empresa_id, documento)` (`uk_fornecedor_empresa_documento`), `INDEX (empresa_id, nome)` e `INDEX (empresa_id, ativo)`. A migration V9 acrescenta `nome_normalizado` e índice por empresa para suportar a busca de nome sem distinção de acentos e caixa. Não há chave estrangeira entre `cliente` e `fornecedor`: são cadastros independentes.
 
 ## Critérios de aceite
 

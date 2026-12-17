@@ -8,7 +8,9 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import java.text.Normalizer;
 import java.time.Instant;
+import java.util.Locale;
 import java.util.UUID;
 import org.hibernate.annotations.UuidGenerator;
 
@@ -30,6 +32,9 @@ public class Fornecedor {
 
   @Column(nullable = false, length = 150)
   private String nome;
+
+  @Column(name = "nome_normalizado", nullable = false, length = 150)
+  private String nomeNormalizado;
 
   @Column(nullable = false, length = 14)
   private String documento;
@@ -66,6 +71,7 @@ public class Fornecedor {
     this.empresaId = empresaId;
     this.tipoPessoa = tipoPessoa;
     this.nome = nome;
+    this.nomeNormalizado = normalizarNome(nome);
     this.documento = documento;
     this.email = email;
     this.telefone = telefone;
@@ -83,6 +89,7 @@ public class Fornecedor {
       Instant agora) {
     this.tipoPessoa = tipoPessoa;
     this.nome = nome;
+    this.nomeNormalizado = normalizarNome(nome);
     this.documento = documento;
     this.email = email;
     this.telefone = telefone;
@@ -110,6 +117,12 @@ public class Fornecedor {
 
   public String getNome() {
     return nome;
+  }
+
+  private static String normalizarNome(String nome) {
+    return Normalizer.normalize(nome, Normalizer.Form.NFD)
+        .replaceAll("\\p{M}", "")
+        .toLowerCase(Locale.ROOT);
   }
 
   public String getDocumento() {

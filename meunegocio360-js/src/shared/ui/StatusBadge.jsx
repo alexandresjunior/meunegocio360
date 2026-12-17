@@ -1,9 +1,9 @@
 import { Badge } from 'react-bootstrap'
 
-export function StatusBadge({ active }) {
+export function StatusBadge({ active, label, variant }) {
   return (
-    <Badge bg={active ? 'success' : 'secondary'}>
-      {active ? 'Ativo' : 'Inativo'}
+    <Badge bg={variant || (active ? 'success' : 'secondary')}>
+      {label || (active ? 'Ativo' : 'Inativo')}
     </Badge>
   )
 }

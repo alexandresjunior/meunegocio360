@@ -10,6 +10,8 @@ function ClienteSelect({
   invalid = false,
   disabled = false,
   label = 'Cliente',
+  errorId,
+  inputRef,
 }) {
   const selectedId = value?.id || null
   const [queryDraft, setQueryDraft] = useState({
@@ -72,6 +74,8 @@ function ClienteSelect({
       label={label}
       listLabel="Sugestões de clientes ativos"
       emptyMessage="Nenhum cliente encontrado."
+      errorId={errorId}
+      inputRef={inputRef}
     />
   )
 }

@@ -51,6 +51,11 @@ const CategoriasPage = lazy(
 const ItemCatalogoSelectDevPage = lazy(
   () => import('./features/catalogo/pages/ItemCatalogoSelectDevPage.jsx'),
 )
+const VendasPage = lazy(() => import('./features/vendas/pages/VendasPage.jsx'))
+const NovaVendaPage = lazy(
+  () => import('./features/vendas/pages/NovaVendaPage.jsx'),
+)
+const VendaPage = lazy(() => import('./features/vendas/pages/VendaPage.jsx'))
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -149,6 +154,9 @@ function AuthenticatedRoutes() {
               </RequireRole>
             }
           >
+            <Route path="/vendas" element={<VendasPage />} />
+            <Route path="/vendas/nova" element={<NovaVendaPage />} />
+            <Route path="/vendas/:id" element={<VendaPage />} />
             <Route path="/clientes" element={<ClientesPage />} />
             <Route path="/clientes/novo" element={<ClienteFormPage />} />
             <Route path="/clientes/:id" element={<ClienteFormPage />} />
